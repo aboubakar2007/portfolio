@@ -10,12 +10,12 @@
     <meta property="og:title" content="Aboubakar Doumbia — Développeur Full-Stack JavaScript">
     <meta property="og:description" content="Boutiques en ligne, sites vitrines et applications web. Basé à Abidjan.">
     <meta property="og:image" content="images/sco-beanies.jpg">
-    <meta name="theme-color" content="#0b0e0d">
+    <meta name="theme-color" content="#121212">
     <link rel="icon" href="images/profil-800.jpg">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@700;800&display=swap"
         rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
@@ -68,16 +68,41 @@
                 </ul>
             </div>
             <div class="hero-visual reveal">
-                <canvas id="sphere" aria-hidden="true"></canvas>
-                <div class="avatar-frame">
-                    <img src="images/profil-800.jpg" alt="Avatar d'Aboubakar Doumbia" width="800" height="979">
+                <!-- cube 3D : se fait tourner à la souris ou au doigt (effets.js) -->
+                <div class="scene" id="scene">
+                    <div class="cube" id="cube">
+                        <div class="face f-front"><img src="images/profil-800.jpg" alt="Avatar d'Aboubakar Doumbia"
+                                width="800" height="979"></div>
+                        <div class="face f-back" aria-hidden="true"><b>&lt;/&gt;</b></div>
+                        <div class="face f-right" aria-hidden="true"><i class="fa-brands fa-react"></i><b>React</b></div>
+                        <div class="face f-left" aria-hidden="true"><i class="fa-brands fa-js"></i><b>JavaScript</b></div>
+                        <div class="face f-top" aria-hidden="true"><i class="fa-brands fa-node-js"></i><b>Node.js</b></div>
+                        <div class="face f-bottom" aria-hidden="true"><b class="ts">TS</b><b>TypeScript</b></div>
+                    </div>
                 </div>
+                <p class="cube-hint" aria-hidden="true">↻ fais-moi tourner</p>
                 <div class="code-chip" aria-hidden="true">
                     <span class="c-key">const</span> dev = { <span class="c-prop">ville</span>: <span
                         class="c-str">"Abidjan"</span> };
                 </div>
             </div>
         </section>
+
+        <!-- ============ BANDEAUX CROISÉS ============ -->
+        <div class="marquees" aria-hidden="true">
+            <div class="marquee marquee-b">
+                <div class="marquee-track">
+                    <span>Boutiques en ligne ✦ Sites vitrines ✦ Back-office ✦ PWA ✦ Abidjan ✦</span>
+                    <span>Boutiques en ligne ✦ Sites vitrines ✦ Back-office ✦ PWA ✦ Abidjan ✦</span>
+                </div>
+            </div>
+            <div class="marquee marquee-a">
+                <div class="marquee-track">
+                    <span>React ✦ TypeScript ✦ Node.js ✦ Hono ✦ Tailwind ✦ Cloudflare ✦ Figma ✦</span>
+                    <span>React ✦ TypeScript ✦ Node.js ✦ Hono ✦ Tailwind ✦ Cloudflare ✦ Figma ✦</span>
+                </div>
+            </div>
+        </div>
 
         <!-- ============ PROJETS ============ -->
         <section id="projets" class="section container">
