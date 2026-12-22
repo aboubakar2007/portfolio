@@ -88,59 +88,12 @@
             </div>
         </section>
 
-        <!-- ============ BANDEAUX CROISÉS ============ -->
-        <div class="marquees" aria-hidden="true">
-            <div class="marquee marquee-b">
-                <div class="marquee-track">
-                    <span>Boutiques en ligne ✦ Sites vitrines ✦ Back-office ✦ PWA ✦ Abidjan ✦</span>
-                    <span>Boutiques en ligne ✦ Sites vitrines ✦ Back-office ✦ PWA ✦ Abidjan ✦</span>
-                </div>
-            </div>
-            <div class="marquee marquee-a">
-                <div class="marquee-track">
-                    <span>React ✦ TypeScript ✦ Node.js ✦ Hono ✦ Tailwind ✦ Cloudflare ✦ Figma ✦</span>
-                    <span>React ✦ TypeScript ✦ Node.js ✦ Hono ✦ Tailwind ✦ Cloudflare ✦ Figma ✦</span>
-                </div>
-            </div>
-        </div>
-
         <!-- ============ PROJETS ============ -->
         <section id="projets" class="section container">
             <div class="section-head reveal">
                 <p class="eyebrow">01 — Projets</p>
                 <h2>Ce que j'ai construit</h2>
             </div>
-
-            <!-- Projet phare -->
-            <article class="featured reveal">
-                <div class="featured-media">
-                    <img src="images/sco-beanies.jpg" alt="Bonnet SCO BEANIES porté, visuel de la boutique"
-                        loading="lazy" class="f-main">
-                    <img src="images/sco-beanies-2.jpg" alt="Bonnet à motif graffiti du catalogue SCO BEANIES"
-                        loading="lazy" class="f-second">
-                </div>
-                <div class="featured-body">
-                    <p class="tag-client"><i class="fa-solid fa-star"></i> Projet phare · Client réel</p>
-                    <h3>SCO BEANIES — boutique en ligne de bonnets</h3>
-                    <p>Boutique complète réalisée pour une marque ivoirienne de bonnets : catalogue, panier, commande
-                        sans compte avec envoi sur WhatsApp, livraison par commune d'Abidjan et un espace
-                        d'administration pour gérer les commandes, le stock et les ventes.</p>
-                    <ul class="feature-list">
-                        <li><i class="fa-solid fa-check"></i> Panier sauvegardé et stock vérifié côté serveur</li>
-                        <li><i class="fa-solid fa-check"></i> Back-office : commandes, stock, statistiques, utilisateurs</li>
-                        <li><i class="fa-solid fa-check"></i> Application installable (PWA) et notifications push</li>
-                        <li><i class="fa-solid fa-check"></i> Bonnet en 3D avec three.js, tests automatisés</li>
-                    </ul>
-                    <div class="stack">
-                        <span>React 19</span><span>TypeScript</span><span>React Router</span><span>Tailwind</span>
-                        <span>Hono</span><span>Cloudflare Workers</span><span>SQL (D1)</span><span>Vitest</span>
-                    </div>
-                    <div class="featured-actions">
-                        <a href="https://github.com/aboubakar2007/sco_beanis" target="_blank" rel="noopener"
-                            class="btn btn-primary"><i class="fa-brands fa-github"></i> Voir le code</a>
-                    </div>
-                </div>
-            </article>
 
             <!-- Filtres -->
             <div class="filters reveal" role="group" aria-label="Filtrer les projets">
@@ -151,6 +104,21 @@
             </div>
 
             <div class="grid-projets" id="gridProjets">
+                <a class="card reveal" data-tags="js client" href="https://github.com/aboubakar2007/sco_beanis"
+                    target="_blank" rel="noopener">
+                    <div class="card-img"><img src="images/sco-beanies.jpg"
+                            alt="Bonnet SCO BEANIES porté, visuel de la boutique" loading="lazy"
+                            style="object-position: 50% 55%"></div>
+                    <div class="card-body">
+                        <span class="card-label">Client</span>
+                        <h3>SCO BEANIES</h3>
+                        <p>Boutique en ligne d'une marque ivoirienne de bonnets : panier, commande sur WhatsApp,
+                            livraison à Abidjan et espace d'administration.</p>
+                        <div class="stack small"><span>React</span><span>TypeScript</span><span>Hono</span><span>Cloudflare</span></div>
+                        <span class="card-link">Voir le code <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
                 <a class="card reveal" data-tags="js client" href="https://asiel-three.vercel.app/" target="_blank"
                     rel="noopener">
                     <div class="card-img"><img src="images/asiel.jpg" alt="Aperçu du site ASIEL Industries"
@@ -289,9 +257,9 @@
                 <p class="contact-sub">Un projet, un stage, une question ? Écrivez-moi, je réponds rapidement.</p>
 
                 <div class="email-row">
-                    <a href="mailto:aboubakarnoursery@gmail.com" class="btn btn-primary btn-lg"><i
-                            class="fa-solid fa-envelope"></i> aboubakarnoursery@gmail.com</a>
-                    <button class="btn btn-ghost" id="copyEmail" data-email="aboubakarnoursery@gmail.com"><i
+                    <a href="mailto:anoursery@gmail.com" class="btn btn-primary btn-lg"><i
+                            class="fa-solid fa-envelope"></i> anoursery@gmail.com</a>
+                    <button class="btn btn-ghost" id="copyEmail" data-email="anoursery@gmail.com"><i
                             class="fa-regular fa-copy"></i> <span>Copier</span></button>
                 </div>
 

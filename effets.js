@@ -88,7 +88,6 @@
     }
 
     if (souris && !reduit) {
-        incliner(document.querySelector(".featured"), 3);
         document.querySelectorAll(".card, .skill-card").forEach((el) => incliner(el, 7));
     }
 
