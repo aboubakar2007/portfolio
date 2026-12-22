@@ -1,0 +1,176 @@
+/* =========================================================
+   Effets : curseur personnalisé, inclinaisons 3D, sphère 3D
+   (chargé après style.css, piloté par effets.js)
+   ========================================================= */
+
+/* ---------- sphère de points 3D derrière l'avatar ---------- */
+.hero-visual {
+    transform-style: preserve-3d;
+}
+
+#sphere {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 150%;
+    aspect-ratio: 1 / 1;
+    transform: translate(-50%, -50%) translateZ(-60px);
+    pointer-events: none;
+}
+
+.hero-visual .avatar-frame {
+    position: relative;
+    translate: 0 0 30px;
+}
+
+.hero-visual .code-chip {
+    translate: 0 0 80px;
+}
+
+/* ---------- inclinaison 3D au survol (souris) ---------- */
+.js .reveal.is-visible[data-tilt] {
+    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateZ(var(--tz, 0px));
+}
+
+[data-tilt].tilting {
+    --tz: 16px;
+    transition: transform 0.15s ease-out, border-color 0.3s, box-shadow 0.3s, opacity 0.7s !important;
+    transition-delay: 0s !important;
+}
+
+.card[data-tilt].tilting,
+.skill-card[data-tilt].tilting {
+    border-color: rgba(61, 220, 132, 0.45);
+    box-shadow: var(--shadow);
+}
+
+/* reflet vert qui suit la souris */
+.card[data-tilt],
+.skill-card[data-tilt] {
+    position: relative;
+}
+
+.card[data-tilt]::after,
+.skill-card[data-tilt]::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+    background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(61, 220, 132, 0.15), transparent 60%);
+}
+
+[data-tilt].tilting::after {
+    opacity: 1;
+}
+
+/* profondeur : l'icône et le titre ressortent de la carte */
+.skill-card[data-tilt] {
+    transform-style: preserve-3d;
+}
+
+.skill-card[data-tilt] .skill-icon {
+    translate: 0 0 40px;
+}
+
+.skill-card[data-tilt] h3 {
+    translate: 0 0 22px;
+}
+
+/* sur téléphone : l'avatar oscille doucement en 3D */
+@media (hover: none) {
+    .js .hero-visual.is-visible {
+        animation: flotte3d 9s ease-in-out 1s infinite;
+    }
+}
+
+@keyframes flotte3d {
+    0%, 100% { transform: perspective(900px) rotateX(0) rotateY(0); }
+    25% { transform: perspective(900px) rotateX(4deg) rotateY(10deg); }
+    75% { transform: perspective(900px) rotateX(-3deg) rotateY(-10deg); }
+}
+
+/* ---------- curseur personnalisé ---------- */
+html.has-cursor,
+html.has-cursor * {
+    cursor: none !important;
+}
+
+html.has-cursor input,
+html.has-cursor textarea {
+    cursor: text !important;
+}
+
+.cursor-dot,
+.cursor-ring {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9999;
+    pointer-events: none;
+    opacity: 0;
+    will-change: transform;
+}
+
+.cursor-dot {
+    width: 8px;
+    height: 8px;
+    margin: -4px 0 0 -4px;
+    border-radius: 50%;
+    background: var(--accent);
+    box-shadow: 0 0 12px rgba(61, 220, 132, 0.9);
+    transition: opacity 0.3s, scale 0.25s;
+}
+
+.cursor-ring {
+    width: 38px;
+    height: 38px;
+    margin: -19px 0 0 -19px;
+    transition: opacity 0.3s;
+}
+
+.cursor-ring i {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 1.5px solid rgba(61, 220, 132, 0.75);
+    transition: transform 0.3s cubic-bezier(.2, .9, .3, 1.3), background-color 0.3s, border-color 0.3s;
+}
+
+html.cur-on .cursor-dot,
+html.cur-on .cursor-ring {
+    opacity: 1;
+}
+
+html.cur-hover .cursor-dot {
+    scale: 0.5;
+}
+
+html.cur-hover .cursor-ring i {
+    transform: scale(1.7);
+    background-color: var(--accent-soft);
+    border-color: var(--accent);
+}
+
+html.cur-down .cursor-ring i {
+    transform: scale(0.7);
+}
+
+html.cur-hover.cur-down .cursor-ring i {
+    transform: scale(1.35);
+}
+
+html.cur-text .cursor-dot,
+html.cur-text .cursor-ring {
+    opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .js .reveal.is-visible[data-tilt] {
+        transform: none;
+    }
+}
