@@ -1,8 +1,8 @@
 // =========================================================
-// Effets : curseur personnalisé, inclinaisons 3D, sphère 3D
-// Optimisé : animations uniquement via transform (carte graphique),
-// une seule mise à jour par image (requestAnimationFrame), pas de
-// curseur sur mobile, sphère en pause hors écran, et tout est coupé
+// Effets : curseur, inclinaisons 3D et cube 3D
+// Optimisé : uniquement des transform (carte graphique), une seule
+// mise à jour par image (requestAnimationFrame), pas de curseur sur
+// mobile, cube en pause hors écran, et pas d'animation automatique
 // si l'utilisateur préfère réduire les animations.
 // =========================================================
 (() => {
@@ -22,10 +22,10 @@
         document.body.append(dot, ring);
         root.classList.add("has-cursor");
 
-        const CLIQUABLE = "a, button, [role='button'], label, .card";
+        const CLIQUABLE = "a, button, [role='button'], label, .card, .scene";
         let x = -100, y = -100, rx = x, ry = y, raf = 0;
 
-        // l'anneau rattrape le point avec un léger retard
+        // le disque rattrape le point avec un léger retard
         const suivre = () => {
             rx += (x - rx) * 0.2;
             ry += (y - ry) * 0.2;
@@ -52,8 +52,8 @@
     }
 
     /* ---------- inclinaison 3D au survol ---------- */
-    function incliner(el, max, zone = el) {
-        if (!el || !zone) return;
+    function incliner(el, max) {
+        if (!el) return;
         el.dataset.tilt = "";
         let r = null, px = 0.5, py = 0.5, raf = 0;
 
@@ -61,16 +61,14 @@
             raf = 0;
             el.style.setProperty("--ry", `${((px - 0.5) * 2 * max).toFixed(2)}deg`);
             el.style.setProperty("--rx", `${((0.5 - py) * 2 * max).toFixed(2)}deg`);
-            el.style.setProperty("--mx", `${(px * 100).toFixed(1)}%`);
-            el.style.setProperty("--my", `${(py * 100).toFixed(1)}%`);
         };
 
-        zone.addEventListener("pointermove", (e) => {
+        el.addEventListener("pointermove", (e) => {
             if (e.pointerType !== "mouse") return;
             // position mise en cache : pas de recalcul de mise en page à chaque mouvement
             if (!r) {
-                r = zone.getBoundingClientRect();
-                el.style.transitionDelay = ""; // retire le décalage d'apparition
+                r = el.getBoundingClientRect();
+                el.style.transitionDelay = "";
                 el.classList.add("tilting");
             }
             px = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
@@ -78,7 +76,7 @@
             if (!raf) raf = requestAnimationFrame(appliquer);
         }, { passive: true });
 
-        zone.addEventListener("pointerleave", () => {
+        el.addEventListener("pointerleave", () => {
             r = null;
             cancelAnimationFrame(raf);
             el.classList.remove("tilting");
@@ -90,82 +88,73 @@
     }
 
     if (souris && !reduit) {
-        incliner(document.querySelector(".hero-visual"), 10, document.getElementById("home"));
         incliner(document.querySelector(".featured"), 3);
-        document.querySelectorAll(".card, .skill-card").forEach((el) => incliner(el, 8));
+        document.querySelectorAll(".card, .skill-card").forEach((el) => incliner(el, 7));
     }
 
-    /* ---------- sphère de points 3D ---------- */
-    const cv = document.getElementById("sphere");
-    if (!cv) return;
-    const ctx = cv.getContext("2d");
-    const DPR = Math.min(devicePixelRatio || 1, 2);
-    const N = 420;
-    const points = [];
-    // points répartis régulièrement sur la sphère (spirale de Fibonacci)
-    const or = Math.PI * (3 - Math.sqrt(5));
-    for (let i = 0; i < N; i++) {
-        const y = 1 - (i / (N - 1)) * 2;
-        const rayon = Math.sqrt(1 - y * y);
-        points.push([Math.cos(or * i) * rayon, y, Math.sin(or * i) * rayon]);
-    }
+    /* ---------- cube 3D ---------- */
+    const scene = document.getElementById("scene");
+    const cube = document.getElementById("cube");
+    if (!scene || !cube) return;
 
-    let W = 0, angle = 0, inclX = 0.35, cibleX = 0.35, cibleY = 0, decalY = 0;
-    let visible = true, enCours = false;
+    const AUTO = reduit ? 0 : 0.22;   // vitesse de rotation automatique (degrés par image)
+    const REPOS_X = -18;              // inclinaison de repos
+    let ax = REPOS_X, ay = -28, vx = 0, vy = AUTO;
+    let drag = false, lastX = 0, lastY = 0, visible = true, enCours = false;
 
-    const taille = () => {
-        W = Math.round(cv.clientWidth * DPR);
-        cv.width = cv.height = W;
-    };
-
-    const dessiner = () => {
-        ctx.clearRect(0, 0, W, W);
-        inclX += (cibleX - inclX) * 0.05;
-        decalY += (cibleY - decalY) * 0.05;
-        const cy = Math.cos(angle + decalY), sy = Math.sin(angle + decalY);
-        const cx = Math.cos(inclX), sx = Math.sin(inclX);
-        const c = W / 2, R = W * 0.42, f = 2.6;
-        ctx.fillStyle = "rgb(61, 220, 132)";
-        for (const [x0, y0, z0] of points) {
-            // rotation autour de Y puis de X
-            const x1 = x0 * cy + z0 * sy;
-            const z1 = -x0 * sy + z0 * cy;
-            const y2 = y0 * cx - z1 * sx;
-            const z2 = y0 * sx + z1 * cx;
-            // projection en perspective : les points proches sont plus gros et plus lumineux
-            const k = f / (f + z2);
-            const t = (1.6 - z2) * DPR * 1.1 * k;
-            ctx.globalAlpha = 0.12 + (1 - z2) * 0.35;
-            ctx.fillRect(c + x1 * R * k - t / 2, c + y2 * R * k - t / 2, t, t);
-        }
-        ctx.globalAlpha = 1;
+    const poser = () => {
+        cube.style.transform = `rotateX(${ax.toFixed(2)}deg) rotateY(${ay.toFixed(2)}deg)`;
     };
 
     const boucle = () => {
         if (!visible || document.hidden) { enCours = false; return; }
-        angle += 0.004;
-        dessiner();
+        if (!drag) {
+            ay += vy;
+            vy += (AUTO - vy) * 0.03;        // l'élan retombe doucement vers la vitesse auto
+            ax += vx;
+            vx *= 0.92;
+            ax += (REPOS_X - ax) * 0.03;     // revient à son inclinaison de repos
+        }
+        poser();
         requestAnimationFrame(boucle);
     };
 
     const demarrer = () => {
-        if (reduit) { dessiner(); return; }
-        if (!enCours && visible) { enCours = true; requestAnimationFrame(boucle); }
+        if (!enCours && visible && !document.hidden) { enCours = true; requestAnimationFrame(boucle); }
     };
 
-    taille();
-    new ResizeObserver(() => { taille(); dessiner(); }).observe(cv);
+    // tourner le cube à la souris ou au doigt, avec de l'élan quand on lâche
+    scene.addEventListener("pointerdown", (e) => {
+        drag = true;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        scene.setPointerCapture(e.pointerId);
+        scene.classList.add("is-dragging");
+        demarrer();
+    });
 
-    // pause quand la sphère sort de l'écran ou que l'onglet est caché
-    new IntersectionObserver(([e]) => { visible = e.isIntersecting; demarrer(); }).observe(cv);
+    scene.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const dx = e.clientX - lastX, dy = e.clientY - lastY;
+        lastX = e.clientX;
+        lastY = e.clientY;
+        ay += dx * 0.5;
+        ax = Math.max(-85, Math.min(85, ax - dy * 0.5));
+        vy = dx * 0.5;
+        vx = -dy * 0.5;
+    });
+
+    const lacher = () => {
+        drag = false;
+        scene.classList.remove("is-dragging");
+    };
+    scene.addEventListener("pointerup", lacher);
+    scene.addEventListener("pointercancel", lacher);
+
+    // pause quand le cube sort de l'écran ou que l'onglet est caché
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; demarrer(); }).observe(scene);
     document.addEventListener("visibilitychange", demarrer);
 
-    // la souris fait pivoter légèrement la sphère
-    if (souris && !reduit) {
-        addEventListener("pointermove", (e) => {
-            cibleX = 0.35 + (e.clientY / innerHeight - 0.5) * 0.6;
-            cibleY = (e.clientX / innerWidth - 0.5) * 0.8;
-        }, { passive: true });
-    }
+    poser();
     demarrer();
 })();
