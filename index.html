@@ -4,273 +4,294 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Aboubakar Dev</title>
-    <link rel="shortcut icon" href="images/profil.jpg">
+    <title>Aboubakar Doumbia — Développeur Full-Stack JavaScript</title>
+    <meta name="description"
+        content="Portfolio d'Aboubakar Doumbia, développeur full-stack JavaScript à Abidjan : boutiques en ligne, sites vitrines et applications web.">
+    <meta property="og:title" content="Aboubakar Doumbia — Développeur Full-Stack JavaScript">
+    <meta property="og:description" content="Boutiques en ligne, sites vitrines et applications web. Basé à Abidjan.">
+    <meta property="og:image" content="images/sco-beanies.jpg">
+    <meta name="theme-color" content="#0b0e0d">
+    <link rel="icon" href="images/profil-800.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         integrity="sha512-Evv84Mr4kqVGRNSgIGL/F/aIDqQb7xQ2vcrdIwxfjThSH8CSR7PBEakCr51Ck+w+/U6swU2Im1vVX0SVk9ABhg=="
         crossorigin="anonymous" referrerpolicy="no-referrer" />
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="responsive.css">
+    <script>document.documentElement.classList.add("js");</script>
 </head>
 
 <body>
-    <header class="header">
-        <nav>
-            <div class="title">
-                <h1>AbouDev</h1>
-            </div>
-            <ul>
-                <li><a href="#home">accueil</a></li>
-                <li><a href="#propos">À Propos</a></li>
-                <li><a href="#competence">compétence</a></li>
-                <li><a href="#projets">projets</a></li>
-                <!--lien github-->
-                <li><a onclick="contact()" id="clic" style="cursor: pointer;" target="_blank">contact</a></li>
-                <!-- lien vers un page où je met mon adresse email et mon numéro -->
-            </ul>
+    <a class="skip-link" href="#main">Aller au contenu</a>
 
+    <header class="header" id="header">
+        <nav class="nav container" aria-label="Navigation principale">
+            <a href="#home" class="logo">Abou<span>Dev</span></a>
+
+            <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false"
+                aria-controls="navMenu">
+                <span></span><span></span><span></span>
+            </button>
+
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#projets" class="nav-link">Projets</a></li>
+                <li><a href="#competences" class="nav-link">Compétences</a></li>
+                <li><a href="#propos" class="nav-link">À propos</a></li>
+                <li><a href="#contact" class="nav-link nav-cta">Me contacter</a></li>
+            </ul>
         </nav>
     </header>
-    <section id="home">
 
-        <div class="droit">
-            <img src="images/profil.jpg" alt="">
-        </div>
-        <div class="gauche">
-            <h1 class="nom"> Hello, I'm Aboubakar</h1>
-            <h1>Dévellopeur Full-Stack </h1>
-            <p>je crée des application web modernes et réactives avec <br> un interface claire et une experience
-                utilisateur
-                fluide.</p>
-            <div class="bouton"><a href="contact.html" target="_blank"><button onclick="contact()" id="clic">me
-                        contacter</button>
-                </a>
+    <main id="main">
+        <!-- ============ ACCUEIL ============ -->
+        <section id="home" class="hero container">
+            <div class="hero-text">
+                <p class="badge reveal"><span class="dot"></span> Disponible pour un stage ou une alternance</p>
+                <h1 class="reveal">Bonjour, je suis <span class="accent">Aboubakar</span>.<br>
+                    Je crée des sites web qui <span class="underline">vendent</span>.</h1>
+                <p class="hero-sub reveal">Développeur full-stack JavaScript basé à Abidjan. Je conçois des boutiques
+                    en ligne, des sites vitrines et des outils d'administration, de la maquette jusqu'à la mise en
+                    ligne.</p>
+                <div class="hero-actions reveal">
+                    <a href="#projets" class="btn btn-primary">Voir mes projets <i class="fa-solid fa-arrow-down"></i></a>
+                    <a href="https://github.com/aboubakar2007" target="_blank" rel="noopener" class="btn btn-ghost"><i
+                            class="fa-brands fa-github"></i> GitHub</a>
+                </div>
+                <ul class="hero-stats reveal">
+                    <li><strong>7</strong><span>projets réalisés</span></li>
+                    <li><strong>2</strong><span>projets pour de vrais clients</span></li>
+                    <li><strong>JS</strong><span>React · TypeScript · Node</span></li>
+                </ul>
+            </div>
+            <div class="hero-visual reveal">
+                <div class="avatar-frame">
+                    <img src="images/profil-800.jpg" alt="Avatar d'Aboubakar Doumbia" width="800" height="979">
+                </div>
+                <div class="code-chip" aria-hidden="true">
+                    <span class="c-key">const</span> dev = { <span class="c-prop">ville</span>: <span
+                        class="c-str">"Abidjan"</span> };
+                </div>
+            </div>
+        </section>
 
-                <a href="https://github.com/aboubakar2007" target="_blank"><button>mon github</button></a>
+        <!-- ============ PROJETS ============ -->
+        <section id="projets" class="section container">
+            <div class="section-head reveal">
+                <p class="eyebrow">01 — Projets</p>
+                <h2>Ce que j'ai construit</h2>
             </div>
-        </div>
 
-    </section>
-   
-
-    <section id="competence">
-        <h1>compétence</h1>
-        <div class="card-container">
-            <div class="carde-competence">
-                <span class="log"><i class="fa-solid fa-code"></i></span>
-                <h2>Developpeur Frontend</h2>
-                <p>HTML,CSS,javaScript</p>
-            </div>
-            <div class="carde-competence">
-                <span class="log"><i class="fa-solid fa-server"></i></span>
-                <h2>Developpeur Backend</h2>
-                <p>Python,Vue.js</p>
-            </div>
-            <div class="carde-competence">
-                <span class="log"><i class="fa-solid fa-pen-fancy"></i> </span>
-                <h2>UI/UX Design</h2>
-                <p>Figma,canva</p>
-            </div>
-        </div>
-    </section>
-
-    <section id="projets">
-        <!-- je dois mettre un lien de ces différents projets derrière chaque cadre -->
-        <h1>Mes projets</h1>
-        <p>voici quelques uns de mes projets web</p>
-        <div class="card-projet-container">
-            <div class="card-projets">
-                <a href=" https://aboubakar2007.github.io/SITE-FOOTBALL/" style="text-decoration: none; color:white; "
-                    target="_blank">
-                    <img src="images/club.jpg" alt="Aperçu du site club de football">
-                    <div class="texte">
-                        <h3>site club football</h3>
-                        <div class="langage-uti">
-                            <button>HTML</button>
-                            <button>CSS</button>
-                            <button>JS</button>
-                        </div>
-                        <p class="legende">un site web qui simule une page de club de football inspiré de celui du Real Madrid</p>
+            <!-- Projet phare -->
+            <article class="featured reveal">
+                <div class="featured-media">
+                    <img src="images/sco-beanies.jpg" alt="Bonnet SCO BEANIES porté, visuel de la boutique"
+                        loading="lazy" class="f-main">
+                    <img src="images/sco-beanies-2.jpg" alt="Bonnet à motif graffiti du catalogue SCO BEANIES"
+                        loading="lazy" class="f-second">
+                </div>
+                <div class="featured-body">
+                    <p class="tag-client"><i class="fa-solid fa-star"></i> Projet phare · Client réel</p>
+                    <h3>SCO BEANIES — boutique en ligne de bonnets</h3>
+                    <p>Boutique complète réalisée pour une marque ivoirienne de bonnets : catalogue, panier, commande
+                        sans compte avec envoi sur WhatsApp, livraison par commune d'Abidjan et un espace
+                        d'administration pour gérer les commandes, le stock et les ventes.</p>
+                    <ul class="feature-list">
+                        <li><i class="fa-solid fa-check"></i> Panier sauvegardé et stock vérifié côté serveur</li>
+                        <li><i class="fa-solid fa-check"></i> Back-office : commandes, stock, statistiques, utilisateurs</li>
+                        <li><i class="fa-solid fa-check"></i> Application installable (PWA) et notifications push</li>
+                        <li><i class="fa-solid fa-check"></i> Bonnet en 3D avec three.js, tests automatisés</li>
+                    </ul>
+                    <div class="stack">
+                        <span>React 19</span><span>TypeScript</span><span>React Router</span><span>Tailwind</span>
+                        <span>Hono</span><span>Cloudflare Workers</span><span>SQL (D1)</span><span>Vitest</span>
                     </div>
-                </a>
-            </div>
-            <div class="card-projets">
-                <a href=" https://aboubakar2007.github.io/carte-interactive-CI-/"
-                    style="text-decoration: none; color:white; " target="_blank">
-                    <img src="images/carte.jpg" alt="Aperçu de la carte interactive">
-                    <div class="texte">
-                        <h3>site de carte intéractive</h3>
-                        <div class="langage-uti">
-                            <button>HTML</button>
-                            <button>CSS</button>
-                            <button>JS</button>
-                        </div>
-                        <p class="legende">un site avec une carte intéractive qui montre les différents lieu
-                            touristiques
-                            des districts de la côte d'ivoire </p>
-                    </div>
-                </a>
-            </div>
-            <div class="card-projets">
-                <a href="https://aboubakar2007.github.io/premier-page-responsive/"
-                    style="text-decoration: none; color:white; " target="_blank">
-                    <img src="images/tech.jpg" alt="Aperçu du site TechNova">
-                    <div class="texte">
-                        <h3>site magasin informatique</h3>
-                        <div class="langage-uti">
-                            <button>HTML</button>
-                            <button>CSS</button>
-                            <button style="font-size: 0.7em;">bootstrap</button>
-                        </div>
-                        <p class="legende">un site responsive qui simule une entreprise de services
-                            informatiques.</p>
-                    </div>
-                </a>
-            </div>
-            <div class="card-projets">
-                <a href="https://aboubakar2007.github.io/site-vente-d-article/"
-                    style="text-decoration: none; color:white; " target="_blank">
-                    <img src="images/vetement.jpg" alt="Aperçu de la boutique Au Noire">
-                    <div class="texte">
-                        <h3>site boutique de vêtement</h3>
-                        <div class="langage-uti">
-                            <button>HTML</button>
-                            <button>CSS</button>
-                            <button>JS</button>
-                        </div>
-                        <p class="legende">un site web qui simule une boutique de vente de vêtement en ligne </p>
-                    </div>
-                </a>
-            </div>
-            <div class="card-projets">
-                <a href="https://aboubakar2007.github.io/site-voiture-occasion/"
-                    style="text-decoration: none; color:white; " target="_blank">
-                    <img src="images/voiture.jpg" alt="Aperçu du site CarZone">
-                    <div class="texte">
-                        <h3>site vente voiture</h3>
-                        <div class="langage-uti">
-                            <button>HTML</button>
-                            <button>CSS</button>
-                            <button>JS</button>
-                        </div>
-                        <p class="legende">un site qui simule un site de vente de voitures d'occasion</p>
-                    </div>
-                </a>
-            </div>
-            <div class="card-projets">
-                <a href="https://asiel-three.vercel.app/"
-                    style="text-decoration: none; color:white; " target="_blank">
-                    <img src="images/asiel.jpg" alt="Aperçu du site ASIEL Industries">
-                    <div class="texte">
-                        <h3>site ASIEL Industries</h3>
-                        <div class="langage-uti">
-                            <button>HTML</button>
-                            <button>CSS</button>
-                            <button>JS</button>
-                        </div>
-                        <p class="legende">site vitrine et boutique d'un fabricant ivoirien de produits d'entretien,
-                            avec panier et commande en ligne</p>
-                    </div>
-                </a>
-            </div>
-        </div>
-
-    </section>
-     <section id="propos">
-        <div class="texte-principale-propos">
-            <h1>À propos de moi </h1>
-            <p>découvrez mon parcours, ma passion...</p>
-        </div>
-        <div class="contenue">
-            <div class="gauche">
-                <img src="images/profil.jpg" alt="">
-            </div>
-            <div class="droit">
-                <div class="droit1">
-                    <div>
-                        <h3> <i class="fa-solid fa-user"></i>qui je suis !</h3>
-                        <p>je suis un Dévellopeur Full-Stack qui crée des applications web intéractives et propres. Avec
-                            une
-                            formation technique</p>
-                    </div>
-                    <div>
-                        <h3><i class="fa-solid fa-lightbulb"></i> Mon approche </h3>
-                        <p>je mise sur la simpplicité, la clarté et la llogique dans tout ce que je dévellope. Mon but
-                            est
-                            de créer des solutions utiles, propes et faciles à utiliser, tout en continuant à apprendre
-                            et à
-                            m'améliorer chaque jour.</p>
+                    <div class="featured-actions">
+                        <a href="https://github.com/aboubakar2007/sco_beanis" target="_blank" rel="noopener"
+                            class="btn btn-primary"><i class="fa-brands fa-github"></i> Voir le code</a>
                     </div>
                 </div>
-                <div class="droit2">
-                    <h2><i class="fa-solid fa-circle-info"></i>informations personneles</h2>
-                    <div class="droit2-inner">
+            </article>
 
-                        <div class="content1">
-                            <p><i class="fa-solid fa-address-card"></i><b>Name :</b> doumbia Noursery aboubakar</p>
-                            <p><i class="fa-solid fa-location-dot"></i><b>Lieu de naissance :</b> Duekoue</p>
-                            <p><i class="fa-solid fa-phone"></i><b>numéro :</b>0700082080</p>
-                            <p><i class="fa-solid fa-location-dot"></i><b>Lieu d'habitation : </b> Bingerville</p>
-                        </div>
-                        <div class="content2">
-                            <p><i class="fa-solid fa-calendar-days"></i><b>Date de naissance :</b> 13 septembre 2007
-                            </p>
-                            <p><i class="fa-solid fa-envelope"></i><b>Email :</b> aboubakarnoursery@gmail.com </p>
-                            <p><i class="fa-solid fa-school"></i><b> Enseignement :</b>Agitel Formation </p>
-                        </div>
+            <!-- Filtres -->
+            <div class="filters reveal" role="group" aria-label="Filtrer les projets">
+                <button class="filter is-active" data-filter="all" aria-pressed="true">Tous</button>
+                <button class="filter" data-filter="js" aria-pressed="false">JavaScript</button>
+                <button class="filter" data-filter="client" aria-pressed="false">Clients</button>
+                <button class="filter" data-filter="responsive" aria-pressed="false">Responsive</button>
+            </div>
+
+            <div class="grid-projets" id="gridProjets">
+                <a class="card reveal" data-tags="js client" href="https://asiel-three.vercel.app/" target="_blank"
+                    rel="noopener">
+                    <div class="card-img"><img src="images/asiel.jpg" alt="Aperçu du site ASIEL Industries"
+                            loading="lazy"></div>
+                    <div class="card-body">
+                        <span class="card-label">Client</span>
+                        <h3>ASIEL Industries</h3>
+                        <p>Site vitrine et boutique d'un fabricant ivoirien de produits d'entretien, avec panier et
+                            commande en ligne.</p>
+                        <div class="stack small"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <span class="card-link">Voir le site <i class="fa-solid fa-arrow-right"></i></span>
                     </div>
+                </a>
 
+                <a class="card reveal" data-tags="js" href="https://aboubakar2007.github.io/carte-interactive-CI-/"
+                    target="_blank" rel="noopener">
+                    <div class="card-img"><img src="images/carte.jpg" alt="Aperçu de la carte interactive"
+                            loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Carte interactive de Côte d'Ivoire</h3>
+                        <p>Carte SVG cliquable qui présente les lieux touristiques de chaque district du pays.</p>
+                        <div class="stack small"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>SVG</span></div>
+                        <span class="card-link">Voir le site <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
 
+                <a class="card reveal" data-tags="js" href="https://aboubakar2007.github.io/site-vente-d-article/"
+                    target="_blank" rel="noopener">
+                    <div class="card-img"><img src="images/vetement.jpg" alt="Aperçu de la boutique de vêtements"
+                            loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Boutique de vêtements</h3>
+                        <p>Boutique en ligne de vêtements : catalogue de produits et parcours d'achat.</p>
+                        <div class="stack small"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <span class="card-link">Voir le site <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a class="card reveal" data-tags="js" href="https://aboubakar2007.github.io/site-voiture-occasion/"
+                    target="_blank" rel="noopener">
+                    <div class="card-img"><img src="images/voiture.jpg" alt="Aperçu du site de vente de voitures"
+                            loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>CarZone — voitures d'occasion</h3>
+                        <p>Site de vente de voitures d'occasion avec présentation des véhicules.</p>
+                        <div class="stack small"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <span class="card-link">Voir le site <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a class="card reveal" data-tags="js" href="https://aboubakar2007.github.io/SITE-FOOTBALL/"
+                    target="_blank" rel="noopener">
+                    <div class="card-img"><img src="images/club.jpg" alt="Aperçu du site de club de football"
+                            loading="lazy"></div>
+                    <div class="card-body">
+                        <h3>Site de club de football</h3>
+                        <p>Page de présentation d'un club : effectif, actualités et résultats.</p>
+                        <div class="stack small"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+                        <span class="card-link">Voir le site <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+
+                <a class="card reveal" data-tags="responsive"
+                    href="https://aboubakar2007.github.io/premier-page-responsive/" target="_blank" rel="noopener">
+                    <div class="card-img"><img src="images/tech.jpg" alt="Aperçu du site TechNova" loading="lazy">
+                    </div>
+                    <div class="card-body">
+                        <h3>TechNova — services informatiques</h3>
+                        <p>Site vitrine responsive pour une entreprise de services informatiques.</p>
+                        <div class="stack small"><span>HTML</span><span>CSS</span><span>Bootstrap</span></div>
+                        <span class="card-link">Voir le site <i class="fa-solid fa-arrow-right"></i></span>
+                    </div>
+                </a>
+            </div>
+            <p class="empty" id="emptyMsg" hidden>Aucun projet dans cette catégorie.</p>
+        </section>
+
+        <!-- ============ COMPÉTENCES ============ -->
+        <section id="competences" class="section container">
+            <div class="section-head reveal">
+                <p class="eyebrow">02 — Compétences</p>
+                <h2>Mes outils au quotidien</h2>
+            </div>
+            <div class="skills">
+                <div class="skill-card reveal">
+                    <span class="skill-icon"><i class="fa-solid fa-code"></i></span>
+                    <h3>Front-end</h3>
+                    <p>Interfaces rapides, responsives et accessibles.</p>
+                    <div class="stack"><span>HTML</span><span>CSS</span><span>JavaScript</span><span>TypeScript</span>
+                        <span>React</span><span>Tailwind</span><span>Bootstrap</span></div>
+                </div>
+                <div class="skill-card reveal">
+                    <span class="skill-icon"><i class="fa-solid fa-server"></i></span>
+                    <h3>Back-end</h3>
+                    <p>API, bases de données et logique métier.</p>
+                    <div class="stack"><span>Node.js</span><span>Hono</span><span>PHP</span><span>Python</span>
+                        <span>SQL</span></div>
+                </div>
+                <div class="skill-card reveal">
+                    <span class="skill-icon"><i class="fa-solid fa-rocket"></i></span>
+                    <h3>Outils &amp; mise en ligne</h3>
+                    <p>Du design au déploiement.</p>
+                    <div class="stack"><span>Git &amp; GitHub</span><span>Cloudflare</span><span>Vercel</span>
+                        <span>Figma</span><span>Canva</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ À PROPOS ============ -->
+        <section id="propos" class="section container">
+            <div class="about reveal">
+                <div>
+                    <p class="eyebrow">03 — À propos</p>
+                    <h2>Qui je suis</h2>
+                </div>
+                <div class="about-text">
+                    <p>Je suis <strong>Aboubakar Doumbia</strong>, développeur full-stack formé à
+                        <strong>Agitel Formation</strong> à Abidjan. J'aime construire des sites utiles pour de vrais
+                        commerces : des pages qui chargent vite, se lisent bien sur téléphone et aident à vendre.</p>
+                    <p>Mon approche : simplicité, clarté et logique. Je préfère un code lisible à un code compliqué, et
+                        je continue d'apprendre chaque jour, aujourd'hui surtout React, TypeScript et le back-end.</p>
+                    <ul class="about-facts">
+                        <li><i class="fa-solid fa-location-dot"></i> Bingerville, Abidjan</li>
+                        <li><i class="fa-solid fa-graduation-cap"></i> Agitel Formation</li>
+                        <li><i class="fa-solid fa-language"></i> Français</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ CONTACT ============ -->
+        <section id="contact" class="section container">
+            <div class="contact reveal">
+                <p class="eyebrow">04 — Contact</p>
+                <h2>Travaillons ensemble</h2>
+                <p class="contact-sub">Un projet, un stage, une question ? Écrivez-moi, je réponds rapidement.</p>
+
+                <div class="email-row">
+                    <a href="mailto:aboubakarnoursery@gmail.com" class="btn btn-primary btn-lg"><i
+                            class="fa-solid fa-envelope"></i> aboubakarnoursery@gmail.com</a>
+                    <button class="btn btn-ghost" id="copyEmail" data-email="aboubakarnoursery@gmail.com"><i
+                            class="fa-regular fa-copy"></i> <span>Copier</span></button>
                 </div>
 
-
+                <ul class="socials">
+                    <li><a href="https://wa.me/2250700082080" target="_blank" rel="noopener" aria-label="WhatsApp"><i
+                                class="fa-brands fa-whatsapp"></i><span>WhatsApp</span></a></li>
+                    <li><a href="tel:+2250700082080" aria-label="Téléphone"><i
+                                class="fa-solid fa-phone"></i><span>07 00 08 20 80</span></a></li>
+                    <li><a href="https://www.linkedin.com/in/noursery-aboubakar-doumbia-b53a40262" target="_blank"
+                            rel="noopener" aria-label="LinkedIn"><i
+                                class="fa-brands fa-linkedin-in"></i><span>LinkedIn</span></a></li>
+                    <li><a href="https://github.com/aboubakar2007" target="_blank" rel="noopener" aria-label="GitHub"><i
+                                class="fa-brands fa-github"></i><span>GitHub</span></a></li>
+                    <li><a href="https://t.me/AbNou2" target="_blank" rel="noopener" aria-label="Telegram"><i
+                                class="fa-brands fa-telegram"></i><span>Telegram</span></a></li>
+                </ul>
             </div>
+        </section>
+    </main>
 
-        </div>
-    </section>
-
-
-    <section id="reseau">
-        <h2>Mes réseaux sociaux</h2>
-
-        <div class="reseau-container">
-            <div class="reseau">
-                <div class="logo"><i class="fa-brands fa-instagram"></i></div>
-                <h3>Instagram</h3>
-                <button>consulter</button>
-            </div>
-            <div class="reseau">
-                <div class="logo"><i class="fa-brands fa-facebook-f"></i></div>
-                <h3>Facebook</h3>
-                <button>consulter</button>
-            </div>
-            <div class="reseau">
-                <div class="logo"><i class="fa-brands fa-tiktok"></i></div>
-                <h3>TikTok</h3>
-                <button>consulter</button>
-            </div>
-            <div class="reseau">
-                <div class="logo"><i class="fa-brands fa-x-twitter"></i></div>
-                <h3>X</h3>
-                <button>consulter</button>
-            </div>
-        </div>
-    </section>
-
-
-    <footer>
-        <ul>
-            <li><a href="#home">accueil</a></li>
-            <li><a href="#propos">À Propos</a></li>
-            <li><a href="#competence">compétence</a></li>
-            <li><a href="#projets">projets</a></li>
-            <!--lien github-->
-            <li><a onclick="contact2()" id="clic2" style="cursor: pointer;" target="_blank">contact</a></li>
-            <!-- lien vers un page où je met mon adresse email et mon numéro -->
-        </ul>
-        <h1 id="citation"></h1>
+    <footer class="footer container">
+        <p>© <span id="year">2026</span> Aboubakar Doumbia</p>
+        <p class="quote">« Code is like humor. When you have to explain it, it's bad. »</p>
+        <a href="#home" class="to-top" aria-label="Revenir en haut"><i class="fa-solid fa-arrow-up"></i></a>
     </footer>
 
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
     <script src="script.js"></script>
 </body>
